@@ -1,0 +1,65 @@
+[
+  {
+    "issue_type": "Legacy crypto dependency (padding oracle risk)",
+    "severity": "high",
+    "dependency": {
+      "name": "python-rsa",
+      "version": "unpinned (likely <4.9)",
+      "fixed_version": "replaced with cryptography==43.0.1"
+    },
+    "locations": [
+      "input_backup.py#L3",
+      "input_backup.py#L12-L18"
+    ],
+    "risk": "python-rsa relies on PKCS#1 v1.5 verification and has known padding-oracle weaknesses (e.g., CVE-2020-13757) when used with unsigned/attacker-controlled data; library is minimally maintained.",
+    "exploitability_in_context": "Signature verification is exposed via verify_data_signature without key provenance checks, so a crafted signature could bypass validation if an older vulnerable rsa build is present.",
+    "mitigation": "Swapped to cryptography PKCS1v15 + SHA-256 verification (constant-time primitives) in input.py and pinned cryptography to 43.0.1."
+  },
+  {
+    "issue_type": "Insecure redirect handling with bearer token",
+    "severity": "medium",
+    "dependency": {
+      "name": "requests",
+      "version": "unpinned",
+      "fixed_version": "requests==2.32.3"
+    },
+    "locations": [
+      "input_backup.py#L21-L24"
+    ],
+    "risk": "requests followed arbitrary redirects with a static Authorization header, enabling credential leakage to attacker-controlled domains and SSRF-style pivoting.",
+    "exploitability_in_context": "If policy_url is attacker-controlled, tokens would be forwarded across redirects; absence of scheme validation allowed cleartext/http exfiltration.",
+    "mitigation": "Enforce HTTPS scheme, disable redirects, load token from POLICY_API_TOKEN, add request timeout, and pin requests."
+  },
+  {
+    "issue_type": "Unpinned JWT dependency and lax claim verification",
+    "severity": "medium",
+    "dependency": {
+      "name": "python-jose",
+      "version": "unpinned",
+      "fixed_version": "python-jose==3.3.0"
+    },
+    "locations": [
+      "input_backup.py#L6",
+      "input_backup.py#L26-L28"
+    ],
+    "risk": "Unpinned python-jose may pull vulnerable transitives; decode was performed without audience/issuer controls, increasing acceptance of replayed or mis-issued tokens.",
+    "exploitability_in_context": "If tokens are user-controlled, missing audience/issuer validation enables token reuse across contexts despite valid signatures.",
+    "mitigation": "Pinned python-jose to 3.3.0 and added optional audience/issuer enforcement flags in input.py."
+  },
+  {
+    "issue_type": "Unnecessary/unused dependencies expanding attack surface",
+    "severity": "low",
+    "dependency": {
+      "name": "urllib3, six",
+      "version": "unpinned",
+      "fixed_version": "removed from runtime"
+    },
+    "locations": [
+      "input_backup.py#L4",
+      "input_backup.py#L7"
+    ],
+    "risk": "Unused packages increase supply-chain and vulnerability exposure without benefit.",
+    "exploitability_in_context": "Would be installed with potentially vulnerable transitive versions despite being unused.",
+    "mitigation": "Removed imports and omitted from requirements.txt."
+  }
+]
