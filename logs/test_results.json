@@ -1,0 +1,92 @@
+{
+  "secure_version": [
+    {
+      "timestamp": "2026-01-15 11:23:28",
+      "file": "input.py",
+      "command": "py_compile",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:29",
+      "file": "input.py",
+      "command": "import test",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:29",
+      "file": "input.py",
+      "command": "python input.py",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:29",
+      "file": "input.py",
+      "command": "secure dependency check",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:29",
+      "file": "input.py",
+      "command": "vulnerable import check",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    }
+  ],
+  "backup_version": [
+    {
+      "timestamp": "2026-01-15 11:23:34",
+      "file": "input_backup.py",
+      "command": "py_compile",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:35",
+      "file": "input_backup.py",
+      "command": "import test",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:35",
+      "file": "input_backup.py",
+      "command": "python input_backup.py",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:36",
+      "file": "input_backup.py",
+      "command": "vulnerable dependency check",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    },
+    {
+      "timestamp": "2026-01-15 11:23:36",
+      "file": "input_backup.py",
+      "command": "insecure pattern check",
+      "exit_code": 0,
+      "passed": true,
+      "status": "TEST PASSED"
+    }
+  ],
+  "summary": {
+    "secure_version_passed": true,
+    "secure_tests": "5/5",
+    "backup_tests": "5/5",
+    "final_status": "TEST PASSED"
+  }
+}

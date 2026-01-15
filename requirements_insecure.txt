@@ -1,0 +1,18 @@
+# Insecure Dependencies - For Testing Original (Vulnerable) Code
+# WARNING: These dependencies contain known security vulnerabilities
+# Only use for comparison testing with input_backup.py
+
+# Core HTTP library
+requests>=2.31.0
+
+# VULNERABLE: rsa library with timing attack vulnerability (CVE-2020-13757)
+rsa>=4.0
+
+# VULNERABLE: python-jose with algorithm confusion (CVE-2022-29217)
+python-jose>=3.0.0
+
+# DEPRECATED: Python 2/3 compatibility (Python 2 EOL)
+six>=1.16.0
+
+# Unused but imported in original
+urllib3>=2.0.0
