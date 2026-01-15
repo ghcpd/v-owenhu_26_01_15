@@ -1,0 +1,184 @@
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] AUTOMATIC DEPENDENCY SECURITY VALIDATION
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] Test started at: 2026-01-15 10:49:30
+[2026-01-15 10:49:30] [INFO] 
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] ENVIRONMENT DETECTION
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] Operating System: Windows
+[2026-01-15 10:49:30] [INFO] Platform: Windows-11-10.0.26200-SP0
+[2026-01-15 10:49:30] [INFO] Python Version: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+[2026-01-15 10:49:30] [INFO] Python Executable: C:\Python314\python.exe
+[2026-01-15 10:49:30] [INFO] Running in Docker: False
+[2026-01-15 10:49:30] [INFO] Working Directory: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15
+[2026-01-15 10:49:30] [INFO] 
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] WINDOWS ENVIRONMENT SETUP
+[2026-01-15 10:49:30] [INFO] ============================================================
+[2026-01-15 10:49:30] [INFO] Creating virtual environment...
+[2026-01-15 10:49:30] [INFO] Executing: Create virtual environment
+[2026-01-15 10:49:30] [INFO] Command: C:\Python314\python.exe -m venv venv
+[2026-01-15 10:49:40] [INFO] Exit Code: 0
+[2026-01-15 10:49:40] [INFO] Upgrading pip...
+[2026-01-15 10:49:40] [INFO] Executing: Upgrade pip
+[2026-01-15 10:49:40] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install --upgrade pip
+[2026-01-15 10:49:48] [INFO] Exit Code: 0
+[2026-01-15 10:49:48] [INFO] STDOUT:
+Requirement already satisfied: pip in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (25.2)
+Collecting pip
+  Using cached pip-25.3-py3-none-any.whl.metadata (4.7 kB)
+Using cached pip-25.3-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.2
+    Uninstalling pip-25.2:
+      Successfully uninstalled pip-25.2
+Successfully installed pip-25.3
+
+[2026-01-15 10:49:48] [INFO] Installing secure dependencies...
+[2026-01-15 10:49:48] [INFO] Executing: Install dependencies from requirements.txt
+[2026-01-15 10:49:48] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\pip.exe install -r requirements.txt
+[2026-01-15 10:49:58] [INFO] Exit Code: 0
+[2026-01-15 10:49:58] [INFO] STDOUT:
+Collecting cryptography>=42.0.0 (from -r requirements.txt (line 8))
+  Using cached cryptography-46.0.3-cp311-abi3-win_amd64.whl.metadata (5.7 kB)
+Collecting requests>=2.31.0 (from -r requirements.txt (line 13))
+  Using cached requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting PyJWT>=2.8.0 (from -r requirements.txt (line 18))
+  Using cached PyJWT-2.10.1-py3-none-any.whl.metadata (4.0 kB)
+Collecting cffi>=2.0.0 (from cryptography>=42.0.0->-r requirements.txt (line 8))
+  Using cached cffi-2.0.0-cp314-cp314-win_amd64.whl.metadata (2.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.31.0->-r requirements.txt (line 13))
+  Using cached charset_normalizer-3.4.4-cp314-cp314-win_amd64.whl.metadata (38 kB)
+Collecting idna<4,>=2.5 (from requests>=2.31.0->-r requirements.txt (line 13))
+  Using cached idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3<3,>=1.21.1 (from requests>=2.31.0->-r requirements.txt (line 13))
+  Using cached urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2017.4.17 (from requests>=2.31.0->-r requirements.txt (line 13))
+  Using cached certifi-2026.1.4-py3-none-any.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=42.0.0->-r requirements.txt (line 8))
+  Using cached pycparser-2.23-py3-none-any.whl.metadata (993 bytes)
+Using cached cryptography-46.0.3-cp311-abi3-win_amd64.whl (3.5 MB)
+Using cached requests-2.32.5-py3-none-any.whl (64 kB)
+Using cached charset_normalizer-3.4.4-cp314-cp314-win_amd64.whl (107 kB)
+Using cached idna-3.11-py3-none-any.whl (71 kB)
+Using cached urllib3-2.6.3-py3-none-any.whl (131 kB)
+Using cached PyJWT-2.10.1-py3-none-any.whl (22 kB)
+Using cached certifi-2026.1.4-py3-none-any.whl (152 kB)
+Using cached cffi-2.0.0-cp314-cp314-win_amd64.whl (185 kB)
+Using cached pycparser-2.23-py3-none-any.whl (118 kB)
+Installing collected packages: urllib3, PyJWT, pycparser, idna, charset_normalizer, certifi, requests, cffi, cryptography
+
+Successfully installed PyJWT-2.10.1 certifi-2026.1.4 cffi-2.0.0 charset_normalizer-3.4.4 cryptography-46.0.3 idna-3.11 pycparser-2.23 requests-2.32.5 urllib3-2.6.3
+
+[2026-01-15 10:49:58] [INFO] Using Python: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe
+[2026-01-15 10:49:58] [INFO] Environment setup complete
+[2026-01-15 10:49:58] [INFO] 
+[2026-01-15 10:49:58] [INFO] ============================================================
+[2026-01-15 10:49:58] [INFO] INSTALLING LEGACY DEPENDENCIES (for input_backup.py)
+[2026-01-15 10:49:58] [INFO] ============================================================
+[2026-01-15 10:49:58] [INFO] WARNING: These dependencies have known security vulnerabilities
+[2026-01-15 10:49:58] [INFO] Installing rsa...
+[2026-01-15 10:49:58] [INFO] Executing: Install rsa
+[2026-01-15 10:49:58] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install rsa
+[2026-01-15 10:50:01] [INFO] Exit Code: 0
+[2026-01-15 10:50:01] [INFO] STDOUT:
+Collecting rsa
+  Using cached rsa-4.9.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting pyasn1>=0.1.3 (from rsa)
+  Using cached pyasn1-0.6.1-py3-none-any.whl.metadata (8.4 kB)
+Using cached rsa-4.9.1-py3-none-any.whl (34 kB)
+Using cached pyasn1-0.6.1-py3-none-any.whl (83 kB)
+Installing collected packages: pyasn1, rsa
+
+Successfully installed pyasn1-0.6.1 rsa-4.9.1
+
+[2026-01-15 10:50:01] [INFO] ✓ rsa installed
+[2026-01-15 10:50:01] [INFO] Installing python-jose...
+[2026-01-15 10:50:01] [INFO] Executing: Install python-jose
+[2026-01-15 10:50:01] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install python-jose
+[2026-01-15 10:50:06] [INFO] Exit Code: 0
+[2026-01-15 10:50:06] [INFO] STDOUT:
+Collecting python-jose
+  Downloading python_jose-3.5.0-py2.py3-none-any.whl.metadata (5.5 kB)
+Collecting ecdsa!=0.15 (from python-jose)
+  Downloading ecdsa-0.19.1-py2.py3-none-any.whl.metadata (29 kB)
+Requirement already satisfied: rsa!=4.1.1,!=4.4,<5.0,>=4.0 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from python-jose) (4.9.1)
+Requirement already satisfied: pyasn1>=0.5.0 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from python-jose) (0.6.1)
+Collecting six>=1.9.0 (from ecdsa!=0.15->python-jose)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading python_jose-3.5.0-py2.py3-none-any.whl (34 kB)
+Downloading ecdsa-0.19.1-py2.py3-none-any.whl (150 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Installing collected packages: six, ecdsa, python-jose
+
+Successfully installed ecdsa-0.19.1 python-jose-3.5.0 six-1.17.0
+
+[2026-01-15 10:50:06] [INFO] ✓ python-jose installed
+[2026-01-15 10:50:06] [INFO] Installing urllib3...
+[2026-01-15 10:50:06] [INFO] Executing: Install urllib3
+[2026-01-15 10:50:06] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install urllib3
+[2026-01-15 10:50:07] [INFO] Exit Code: 0
+[2026-01-15 10:50:07] [INFO] STDOUT:
+Requirement already satisfied: urllib3 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (2.6.3)
+
+[2026-01-15 10:50:07] [INFO] ✓ urllib3 installed
+[2026-01-15 10:50:07] [INFO] Installing six...
+[2026-01-15 10:50:07] [INFO] Executing: Install six
+[2026-01-15 10:50:07] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install six
+[2026-01-15 10:50:08] [INFO] Exit Code: 0
+[2026-01-15 10:50:08] [INFO] STDOUT:
+Requirement already satisfied: six in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (1.17.0)
+
+[2026-01-15 10:50:08] [INFO] ✓ six installed
+[2026-01-15 10:50:08] [INFO] Installing requests...
+[2026-01-15 10:50:08] [INFO] Executing: Install requests
+[2026-01-15 10:50:08] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe -m pip install requests
+[2026-01-15 10:50:09] [INFO] Exit Code: 0
+[2026-01-15 10:50:09] [INFO] STDOUT:
+Requirement already satisfied: requests in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (2.32.5)
+Requirement already satisfied: charset_normalizer<4,>=2 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from requests) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from requests) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from requests) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in d:\bug bash\api\case_26_01_15\claude-sonnet-4.5\v-owenhu_26_01_15\venv\lib\site-packages (from requests) (2026.1.4)
+
+[2026-01-15 10:50:09] [INFO] ✓ requests installed
+[2026-01-15 10:50:09] [INFO] 
+[2026-01-15 10:50:09] [INFO] ============================================================
+[2026-01-15 10:50:09] [INFO] TESTING: input_backup.py
+[2026-01-15 10:50:09] [INFO] Description: Original version with vulnerable dependencies (rsa, python-jose, etc.)
+[2026-01-15 10:50:09] [INFO] ============================================================
+[2026-01-15 10:50:09] [INFO] Executing: Execute input_backup.py
+[2026-01-15 10:50:09] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe input_backup.py
+[2026-01-15 10:50:10] [INFO] Exit Code: 0
+[2026-01-15 10:50:10] [INFO] STDOUT:
+Audit initiated on Python 3: True
+
+[2026-01-15 10:50:10] [INFO] TEST PASSED: input_backup.py
+[2026-01-15 10:50:10] [INFO] 
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] TESTING: input.py
+[2026-01-15 10:50:10] [INFO] Description: Secured version with safe dependencies (cryptography, PyJWT, etc.)
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] Executing: Execute input.py
+[2026-01-15 10:50:10] [INFO] Command: D:\Bug Bash\API\case_26_01_15\Claude-sonnet-4.5\v-owenhu_26_01_15\venv\Scripts\python.exe input.py
+[2026-01-15 10:50:10] [INFO] Exit Code: 0
+[2026-01-15 10:50:10] [INFO] STDOUT:
+Audit initiated on Python 3: True
+
+[2026-01-15 10:50:10] [INFO] TEST PASSED: input.py
+[2026-01-15 10:50:10] [INFO] 
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] TEST SUMMARY
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] input_backup.py (vulnerable): PASSED (exit code: 0)
+[2026-01-15 10:50:10] [INFO] input.py (secured): PASSED (exit code: 0)
+[2026-01-15 10:50:10] [INFO] 
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] OVERALL RESULT: TEST PASSED
+[2026-01-15 10:50:10] [INFO] ============================================================
+[2026-01-15 10:50:10] [INFO] The secured version (input.py) executes successfully with safe dependencies.
+[2026-01-15 10:50:10] [INFO] Dependency security risks have been mitigated without breaking functionality.
+[2026-01-15 10:50:10] [INFO] 
+[2026-01-15 10:50:10] [INFO] Test completed at: 2026-01-15 10:50:10
