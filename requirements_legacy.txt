@@ -1,0 +1,5 @@
+rsa==4.9
+python-jose==3.3.0
+six==1.16.0
+requests==2.32.3
+urllib3==2.2.3
