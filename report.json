@@ -1,0 +1,68 @@
+[
+  {
+    "issue_type": "Vulnerable/legacy crypto dependency",
+    "severity": "High",
+    "dependency": "rsa (python-rsa)",
+    "affected_version": "Not pinned (import in code implies latest available; rsa/python-rsa <4.1 vulnerable to CVE-2018-1000005 timing side-channel; <4.7.1 CVE-2020-25658 padding oracle)",
+    "file": "input.py",
+    "lines": "3, 11-17",
+    "risk_context": "`rsa.verify` from python-rsa is used for signature verification. The library has known vulnerabilities (Bleichenbacher-style oracle, padding oracle) and is less maintained than `cryptography`. Although verification uses a public key (reducing direct exploitation), keeping a vulnerable crypto lib in the dependency graph increases supply-chain and transitive risk.",
+    "exploitability_in_project": "Low-to-medium for current verify-only usage, but presence of vulnerable crypto code is a policy risk and could be misused if verification logic evolves.",
+    "mitigation": "Replaced python-rsa with `cryptography`'s vetted primitives using PKCS#1 v1.5 verify with explicit hash algorithm allowlist."
+  },
+  {
+    "issue_type": "Insecure redirect handling with bearer tokens",
+    "severity": "Medium",
+    "dependency": "requests",
+    "affected_version": "Not pinned; CVE-2018-18074 affects requests<2.20.0 (Authorization header leaked on cross-host redirect).",
+    "file": "input.py",
+    "lines": "19-24",
+    "risk_context": "`requests.get(..., allow_redirects=True)` with a hard-coded Bearer token may forward credentials to attacker-controlled hosts on redirects.",
+    "exploitability_in_project": "Medium if `policy_url` can be influenced or server compromised; otherwise latent risk.",
+    "mitigation": "Pinned requests>=2.32.3, disabled auto-redirects, and added same-host redirect guard. Externalized bearer token to environment/parameter. Added timeouts and SSL verification options."
+  },
+  {
+    "issue_type": "Hard-coded secret / credential leakage",
+    "severity": "High",
+    "dependency": "requests (usage)",
+    "affected_version": "N/A (usage issue)",
+    "file": "input.py",
+    "lines": "19-24",
+    "risk_context": "Bearer token `secret-token-123` embedded in source can leak via VCS, logs, or reverse engineering, and cannot be rotated easily.",
+    "exploitability_in_project": "High if repository shared; mitigated by externalizing secret.",
+    "mitigation": "Read `POLICY_API_TOKEN` from environment or function parameter; do not store secrets in code."
+  },
+  {
+    "issue_type": "JWT library transitive risk / algorithm confusion guard",
+    "severity": "Medium",
+    "dependency": "python-jose",
+    "affected_version": "Not pinned; `python-jose` 3.3.0 fixes some issues but library depends on `ecdsa` with past CVEs (e.g., CVE-2022-29217).",
+    "file": "input.py",
+    "lines": "26",
+    "risk_context": "Although algorithms=['HS256'] is specified, `python-jose` has broader attack surface and less active maintenance than PyJWT; header validation is minimal.",
+    "exploitability_in_project": "Low-to-medium depending on token source; mitigated by strict alg allowlist and header check.",
+    "mitigation": "Replaced with PyJWT (actively maintained), added unverified header check to enforce allowed algs, and explicit verification options (aud/issuer)."
+  },
+  {
+    "issue_type": "Unpinned `urllib3` (CRLF / ReDoS history)",
+    "severity": "Low",
+    "dependency": "urllib3",
+    "affected_version": "Not pinned; versions <1.26.5 vulnerable to CVE-2021-33503 (ReDoS), <1.25.9 to CVE-2020-26137 (CRLF).",
+    "file": "input.py",
+    "lines": "5 (unused import)",
+    "risk_context": "Direct import unused; transitive via requests must be pinned to safe versions to avoid regressions.",
+    "exploitability_in_project": "Low in current code because import unused, but pinning reduces supply-chain risk.",
+    "mitigation": "Removed direct import; pinned urllib3==2.2.3 via requirements.txt."
+  },
+  {
+    "issue_type": "Unnecessary dependency increasing attack surface",
+    "severity": "Low",
+    "dependency": "six",
+    "affected_version": "Not pinned",
+    "file": "input.py",
+    "lines": "7, 9",
+    "risk_context": "`six` used only to detect Python3; adds unnecessary dependency and potential supply-chain risk.",
+    "exploitability_in_project": "Low but avoidable.",
+    "mitigation": "Replaced with `sys.version_info` and removed dependency."
+  }
+]
