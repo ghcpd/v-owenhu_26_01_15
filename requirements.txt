@@ -1,0 +1,24 @@
+# Secure Dependency Requirements for input.py
+# Generated: 2026-01-15
+# All versions selected for security and stability
+
+# Cryptography library - replaces vulnerable 'rsa' library
+# Version 42.0.0+ includes latest security patches and constant-time operations
+# Provides secure RSA with PSS padding, eliminating timing and padding oracle attacks
+cryptography>=42.0.0
+
+# Requests HTTP library - industry standard for HTTP operations
+# Version 2.31.0+ patches CVE-2023-32681 (Proxy-Authorization header leakage)
+# Must be configured with verify=True for SSL security
+requests>=2.31.0
+
+# PyJWT - replaces vulnerable 'python-jose'
+# Version 2.8.0+ includes fixes for algorithm confusion attacks
+# Most widely used and actively maintained Python JWT library
+PyJWT>=2.8.0
+
+# Note: The following dependencies were REMOVED due to security concerns:
+# - rsa: Vulnerable to timing attacks and uses weak PKCS#1 v1.5 padding
+# - python-jose: Multiple CVEs, lacks secure JWT validation defaults
+# - urllib3: Unused import, unnecessary attack surface
+# - six: Obsolete Python 2/3 compatibility library (Python 2 EOL 2020)
