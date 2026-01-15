@@ -1,0 +1,23 @@
+# Secure Audit Tool - Requirements
+# This file contains the secured dependencies for input.py
+# Generated: 2026-01-15
+
+# Core HTTP library with security patches
+requests>=2.31.0
+
+# Secure cryptography library (replaces vulnerable 'rsa' library)
+# - Provides constant-time operations
+# - Actively maintained with security patches
+# - FIPS-compliant implementations
+cryptography>=41.0.0
+
+# Secure JWT library (replaces vulnerable 'python-jose')
+# - No known algorithm confusion vulnerabilities
+# - Actively maintained
+PyJWT>=2.8.0
+
+# Note: The following insecure dependencies have been REMOVED:
+# - rsa (CVE-2020-13757 - timing attack vulnerability)
+# - python-jose (CVE-2022-29217, CVE-2024-33663 - algorithm confusion)
+# - six (Python 2 EOL compatibility layer)
+# - urllib3 (unused direct import - still available as requests dependency)

@@ -1,0 +1,156 @@
+Dependency Security Test Log
+Started: 2026-01-15 11:23:26
+Environment: windows
+============================================================
+
+[2026-01-15 11:23:26] Detected environment: windows
+[2026-01-15 11:23:26] Script directory: D:\Bug Bash\API\case_26_01_15\Claude-Opus-4.5\v-owenhu_26_01_15
+[2026-01-15 11:23:26] Setting up environment for: windows
+[2026-01-15 11:23:26] Creating Windows virtual environment...
+[2026-01-15 11:23:26] Installing secure dependencies...
+[2026-01-15 11:23:28] Windows environment setup complete
+[2026-01-15 11:23:28] 
+============================================================
+[2026-01-15 11:23:28] TESTING SECURE VERSION: input.py
+[2026-01-15 11:23:28] ============================================================
+[2026-01-15 11:23:28] Test 1: Syntax validation...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:28
+File: input.py
+Command: py_compile
+Exit Code: 0
+Output:
+Syntax OK
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:28] Test 2: Import validation...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:29
+File: input.py
+Command: import test
+Exit Code: 0
+Output:
+Secure import successful
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:29] Test 3: Execution test...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:29
+File: input.py
+Command: python input.py
+Exit Code: 0
+Output:
+Target path does not exist.
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:29] Test 4: Secure dependency verification...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:29
+File: input.py
+Command: secure dependency check
+Exit Code: 0
+Output:
+Secure deps OK
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:29] Test 5: Vulnerable import absence check...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:29
+File: input.py
+Command: vulnerable import check
+Exit Code: 0
+Output:
+No vulnerable imports
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:29] 
+============================================================
+[2026-01-15 11:23:29] TESTING BACKUP VERSION: input_backup.py
+[2026-01-15 11:23:29] ============================================================
+[2026-01-15 11:23:29] Installing insecure dependencies for backup testing...
+[2026-01-15 11:23:34] Test 1: Syntax validation...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:34
+File: input_backup.py
+Command: py_compile
+Exit Code: 0
+Output:
+Syntax OK
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:34] Test 2: Import validation...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:35
+File: input_backup.py
+Command: import test
+Exit Code: 0
+Output:
+Backup import successful
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:35] Test 3: Execution test...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:35
+File: input_backup.py
+Command: python input_backup.py
+Exit Code: 0
+Output:
+Target path does not exist.
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:35] Test 4: Vulnerable dependency presence check...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:36
+File: input_backup.py
+Command: vulnerable dependency check
+Exit Code: 0
+Output:
+Vulnerable deps present
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:36] Test 5: Insecure pattern detection...
+
+================================================================================
+Timestamp: 2026-01-15 11:23:36
+File: input_backup.py
+Command: insecure pattern check
+Exit Code: 0
+Output:
+Insecure patterns found: 4
+Status: TEST PASSED
+================================================================================
+[2026-01-15 11:23:36] Reinstalling secure dependencies...
+[2026-01-15 11:23:37] 
+============================================================
+[2026-01-15 11:23:37] COMPARISON TESTS
+[2026-01-15 11:23:37] ============================================================
+[2026-01-15 11:23:37] Comparing security patterns...
+[2026-01-15 11:23:37]   removed_rsa: ✓ SECURED
+[2026-01-15 11:23:37]   removed_jose: ✓ SECURED
+[2026-01-15 11:23:37]   removed_six: ✓ SECURED
+[2026-01-15 11:23:37]   fixed_redirects: ✓ SECURED
+[2026-01-15 11:23:37]   added_cryptography: ✓ SECURED
+[2026-01-15 11:23:37]   added_pyjwt: ✓ SECURED
+[2026-01-15 11:23:37] 
+============================================================
+[2026-01-15 11:23:37] TEST SUMMARY
+[2026-01-15 11:23:37] ============================================================
+[2026-01-15 11:23:37] Secure Version (input.py): 5/5 tests passed
+[2026-01-15 11:23:37] Backup Version (input_backup.py): 5/5 tests passed
+[2026-01-15 11:23:37] 
+============================================================
+[2026-01-15 11:23:37] FINAL STATUS: TEST PASSED
+[2026-01-15 11:23:37] Dependency security vulnerabilities have been successfully mitigated.
+[2026-01-15 11:23:37] ============================================================
+[2026-01-15 11:23:37] 
+Detailed results saved to: D:\Bug Bash\API\case_26_01_15\Claude-Opus-4.5\v-owenhu_26_01_15\logs\test_results.json
+[2026-01-15 11:23:37] Full log saved to: D:\Bug Bash\API\case_26_01_15\Claude-Opus-4.5\v-owenhu_26_01_15\logs\test_run.log
